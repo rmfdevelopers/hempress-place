@@ -1,25 +1,26 @@
-import { Inknut_Antiqua, Inter } from 'next/font/google';
+import { Playfair_Display, Inter } from 'next/font/google';
 import './globals.css';
 
-const heading = Inknut_Antiqua({ 
+const heading = Playfair_Display({ 
   subsets: ['latin'], 
-  weight: ['300', '400', '700', '900'],
-  variable: '--font-heading' 
+  variable: '--font-heading',
+  weight: ['400', '700', '900'] 
 });
 const body = Inter({ 
   subsets: ['latin'], 
-  variable: '--font-body' 
+  variable: '--font-body',
+  weight: ['300', '400', '500', '700'] 
 });
 
 export const metadata = {
-  title: 'Hempress Place | Quality Kitchen & Home Essentials',
-  description: 'Lagos premier destination for high-end kitchen utensils and bespoke souvenir collections.',
+  title: 'Hempress Place | Quality Essentials for Modern Living',
+  description: "Lagos' premier boutique for curated household excellence.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={`${heading.variable} ${body.variable} font-sans antialiased`}>
+      <body className={`${heading.variable} ${body.variable} font-sans`}>
         {children}
       </body>
     </html>

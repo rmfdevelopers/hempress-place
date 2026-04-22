@@ -4,11 +4,9 @@ import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { 
   ChefHat, 
-  Home, 
-  Gift, 
-  TrendingUp, 
-  GraduationCap, 
-  Clock, 
+  ShoppingBag, 
+  Package, 
+  ShieldCheck, 
   Menu, 
   X, 
   Mail, 
@@ -19,57 +17,68 @@ import {
   CheckCheck, 
   Loader2,
   ImageOff,
-  ShoppingBag,
-  ExternalLink,
-  Users
+  Star,
+  PlayCircle,
+  Truck
 } from 'lucide-react';
 
 // DESIGN DECISIONS:
-// Layout Energy: editorial
+// Layout Energy: bold
 // Depth Treatment: layered
 // Divider Style: D-RULE
-// Typography Personality: refined
-
-// DATA STRUCTURES
-const brand = {
-  name: "Hempress Place",
-  tagline: "The Home of Quality Essentials",
-  description: "Lagos' premier destination for high-end kitchen utensils, luxury home tools, and bespoke souvenir collections for every celebration.",
-  industry: "Household Essentials & Wholesale",
-  region: "nigeria",
-  currency: "₦"
-};
+// Typography Personality: editorial
 
 const IMAGES = {
-  hero: "https://picsum.photos/seed/Household Essentials & Wholesale0/1600/900",
+  hero: "https://images.unsplash.com/photo-1770903276820-9db2b2bf8bec?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
   products: [
-    "https://picsum.photos/seed/Household Essentials & Wholesale2/800/1000",
-    "https://picsum.photos/seed/Household Essentials & Wholesale3/800/1000",
-    "https://picsum.photos/seed/Household Essentials & Wholesale4/800/1000",
-    "https://picsum.photos/seed/Household Essentials & Wholesale5/800/1000"
+    "https://images.unsplash.com/photo-1594394489652-3de0b77c8650?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+    "https://images.unsplash.com/photo-1770903276820-9db2b2bf8bec?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+    "https://images.unsplash.com/photo-1765120828282-63dc950b6f90?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080",
+    "https://images.unsplash.com/photo-1594394489652-3de0b77c8650?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&q=80&w=1080"
   ]
 };
 
+const brand = {
+  name: "Hempress Place",
+  tagline: "Quality Essentials for Modern Living",
+  description: "Lagos' premier boutique for curated household excellence. From high-gloss metallic kitchenware to artisanal essentials, we provide the foundation for a sophisticated home through both retail and wholesale channels.",
+  industry: "Boutique Essentials",
+  region: "Nigeria",
+  currency: "₦"
+};
+
+const navLinks = [
+  { name: "Home", href: "#home" },
+  { name: "Wholesale", href: "https://t.me/empresswholesales" },
+  { name: "Academy", href: "https://youtu.be/kARQSyxRGwc" },
+  { name: "Flagship Store", href: "#contact" }
+];
+
 const products = [
-  { name: "Luxury Utensil Collection", description: "Ergonomic gold-accented gadgets for the modern culinary expert.", price: "₦45,500" },
-  { name: "Premium Souvenir Suite", description: "Exquisite gift sets curated for unforgettable celebrations.", price: "₦18,000" },
-  { name: "Smart Kitchen Processor", description: "High-performance multi-functional tool for daily meal preparation.", price: "₦62,000" },
-  { name: "Household Essential Kit", description: "A curated bundle of daily tools for a seamless home experience.", price: "₦25,000" }
+  { name: "Professional Chef's Knife Set", price: "₦145,000", description: "High-gloss metallic finish with ergonomic grips, designed for precision." },
+  { name: "Artisan Copper Cookware", price: "₦210,000", description: "Traditional craftsmanship meets modern induction compatibility." },
+  { name: "Marble Surface Serving Board", price: "₦45,500", description: "Premium stone-cut boards for the contemporary kitchen aesthetic." },
+  { name: "Luxe Stainless Steel Flatware", price: "₦88,000", description: "A 24-piece set featuring a mirror-finish polish for gala-ready dining." }
+];
+
+const testimonials = [
+  { name: "Chioma Adeleke", text: "The quality of the stainless steel set I bought is unmatched in Lagos. It truly transformed my kitchen.", role: "Home Chef" },
+  { name: "Tunde Bakare", text: "Hempress Place is my go-to for wholesale sourcing. Reliable, professional, and always premium.", role: "Retailer" },
+  { name: "Amina Yusuf", text: "Beautiful aesthetic and even better customer service. A true modern boutique experience.", role: "Interior Designer" }
 ];
 
 const features = [
-  { title: "Kitchen Gallery", description: "Explore our curated selection of high-quality utensils and modern gadgets designed for elegance.", icon: ChefHat },
-  { title: "Home Essentials", description: "Your daily destination for durable tools and organized living essentials.", icon: Home },
-  { title: "Souvenir Suite", description: "Elevating your events with sophisticated party gifts that leave a lasting impression.", icon: Gift },
-  { title: "Wholesale Hub", description: "Join our vibrant Telegram community for exclusive deals and wholesale pricing.", icon: TrendingUp }
+  { title: "Bespoke Sourcing", description: "We handpick every item in our catalog to ensure it meets our rigorous standards for modern living.", icon: Star },
+  { title: "Wholesale Logistics", description: "Reliable supply chains for retail partners across Nigeria from our Lagos hub.", icon: Truck },
+  { title: "Quality Guarantee", description: "Every metallic utensil is tested for durability, heat resistance, and gloss retention.", icon: ShieldCheck }
 ];
 
-const academyStats = [
-  { number: "100%", label: "Free Course", icon: GraduationCap },
-  { number: "24/7", label: "Wholesale Support", icon: Clock }
+const processSteps = [
+  { number: "01", title: "Subscribe", description: "Join our YouTube channel for weekly insights into premium living." },
+  { number: "02", title: "Learn", description: "Follow our step-by-step guides on utensil care and home organization." },
+  { number: "03", title: "Expertise", description: "Earn your certification in household management excellence." }
 ];
 
-// UTILITY COMPONENTS
 function SafeImage({ src, alt, fill, width, height, className, priority, fallbackClassName }: {
   src: string; alt: string; fill?: boolean; width?: number; height?: number;
   className?: string; priority?: boolean; fallbackClassName?: string;
@@ -77,8 +86,8 @@ function SafeImage({ src, alt, fill, width, height, className, priority, fallbac
   const [error, setError] = useState(false);
   if (error) {
     return (
-      <div className={`flex items-center justify-center bg-gray-100 ${fallbackClassName ?? className ?? ''}`}>
-        <ImageOff size={28} className="text-gray-300" />
+      <div className={`flex items-center justify-center bg-gradient-to-br from-[var(--primary)]/60 to-[var(--accent)]/10 ${fallbackClassName ?? className ?? ''}`}>
+        <ImageOff size={28} className="text-white/20" />
       </div>
     );
   }
@@ -105,302 +114,77 @@ const useScrollReveal = (threshold = 0.15) => {
   return { ref, isVisible };
 };
 
-// SECTIONS
 const Header = () => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenu, setMobileMenu] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
+    const onScroll = () => setScrolled(window.scrollY > 60);
     window.addEventListener('scroll', onScroll);
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const navLinks = [
-    { name: "Gallery", href: "#kitchen-gallery" },
-    { name: "Academy", href: "#academy" },
-    { name: "Wholesale", href: "https://t.me/empresswholesales" },
-    { name: "Visit", href: "#contact" }
-  ];
-
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-white shadow-lg py-4' : 'bg-transparent py-6'}`}>
-      <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
+    <nav className={`fixed w-full z-50 transition-all duration-500 ${scrolled ? 'bg-primary/95 backdrop-blur-xl py-4 shadow-2xl' : 'bg-transparent py-8'}`}>
+      <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
         <a href="#home" className="group">
-          <p className={`font-heading text-xl font-black tracking-tighter transition-colors ${scrolled ? 'text-dark' : 'text-white'}`}>
-            HEMPRESS <span className="text-accent group-hover:text-secondary transition-colors">PLACE</span>
-          </p>
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 bg-accent flex items-center justify-center rounded-lg rotate-3 group-hover:rotate-0 transition-transform">
+              <span className="text-white font-black text-xl">H</span>
+            </div>
+            <span className="font-heading text-2xl font-black tracking-tight text-white uppercase">Hempress</span>
+          </div>
         </a>
 
-        <div className="hidden md:flex items-center gap-8">
+        <div className="hidden md:flex gap-10">
           {navLinks.map(link => (
-            <a key={link.name} href={link.href} className={`text-sm font-bold uppercase tracking-widest transition-colors ${scrolled ? 'text-dark/70 hover:text-accent' : 'text-white/80 hover:text-secondary'}`}>
+            <a key={link.name} href={link.href} className="text-white/60 hover:text-white font-medium tracking-wide text-sm transition-colors uppercase">
               {link.name}
             </a>
           ))}
-          <a href="#contact" className="bg-accent text-white px-6 py-2.5 rounded-full font-bold text-sm hover:bg-secondary hover:text-dark transition-all">
-            Get Started
-          </a>
         </div>
 
-        <button onClick={() => setMobileMenu(true)} className={`md:hidden ${scrolled ? 'text-dark' : 'text-white'}`}>
-          <Menu size={24} />
+        <a href="#contact" className="hidden md:block bg-accent hover:bg-accent/80 text-white px-8 py-3 rounded-full font-bold text-sm tracking-widest uppercase transition-all">
+          Visit Store
+        </a>
+
+        <button className="md:hidden text-white" onClick={() => setMobileMenu(true)}>
+          <Menu size={28} />
         </button>
       </div>
 
-      {/* Mobile Menu */}
-      <div className={`fixed inset-0 bg-dark z-[60] transition-transform duration-500 ${mobileMenu ? 'translate-x-0' : 'translate-x-full'}`}>
-        <div className="p-6 flex flex-col h-full">
-          <div className="flex justify-between items-center mb-12">
-            <p className="font-heading text-xl font-black text-white">HEMPRESS <span className="text-accent">PLACE</span></p>
-            <button onClick={() => setMobileMenu(false)} className="text-white"><X size={32} /></button>
-          </div>
-          <div className="flex flex-col gap-6">
-            {navLinks.map(link => (
-              <a key={link.name} href={link.href} onClick={() => setMobileMenu(false)} className="text-3xl font-heading text-white font-bold hover:text-accent transition-colors">
-                {link.name}
-              </a>
-            ))}
-          </div>
-          <div className="mt-auto pt-8 border-t border-white/10">
-            <p className="text-white/40 text-sm mb-4">Lagos, Nigeria</p>
-            <div className="flex gap-4">
-              <a href="https://instagram.com/hempress_placee" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white"><Instagram size={20} /></a>
-            </div>
-          </div>
+      {/* Mobile Sidebar */}
+      <div className={`fixed inset-0 bg-primary z-[60] transition-transform duration-500 transform ${mobileMenu ? 'translate-x-0' : 'translate-x-full'}`}>
+        <div className="p-8 flex justify-between items-center border-b border-white/10">
+          <span className="font-heading text-2xl font-black text-white uppercase">Hempress</span>
+          <button onClick={() => setMobileMenu(false)} className="text-white">
+            <X size={32} />
+          </button>
+        </div>
+        <div className="flex flex-col p-8 gap-8">
+          {navLinks.map(link => (
+            <a key={link.name} href={link.href} onClick={() => setMobileMenu(false)} className="text-3xl font-heading font-bold text-white/80 hover:text-white">
+              {link.name}
+            </a>
+          ))}
+          <a href="#contact" onClick={() => setMobileMenu(false)} className="bg-accent text-white text-center py-5 rounded-2xl font-black text-lg mt-8">
+            VISIT STORE
+          </a>
         </div>
       </div>
     </nav>
   );
 };
 
-const Hero = () => {
-  const { ref, isVisible } = useScrollReveal();
-  return (
-    <section id="home" ref={ref} className="min-h-screen relative flex items-end pb-24 px-6 md:px-16 overflow-hidden bg-dark">
-      <SafeImage src={IMAGES.hero} alt={brand.name} fill className="object-cover opacity-60" priority />
-      <div className="absolute inset-0 bg-gradient-to-t from-dark via-dark/40 to-transparent" />
-      <div className="absolute inset-0 bg-gradient-to-r from-dark/60 to-transparent" />
-      
-      <div className={`relative z-10 max-w-4xl transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`}>
-        <h1 className="font-heading text-6xl md:text-[6.5rem] font-black text-white leading-[0.9] tracking-tight">
-          The Home of <span className="text-secondary italic">Quality</span> Essentials
-        </h1>
-        <p className="text-white/70 mt-8 text-xl max-w-2xl leading-relaxed">
-          Exquisite kitchenware, luxury home tools, and bespoke souvenirs. Experience vibrant quality at Fajol Plaza, Lagos.
-        </p>
-        <div className="flex flex-wrap gap-5 mt-10">
-          <a href="#kitchen-gallery" className="bg-secondary text-dark px-10 py-5 font-black text-lg hover:brightness-110 transition-all rounded-sm shadow-xl flex items-center gap-3">
-            Explore Collection <ShoppingBag size={20} />
-          </a>
-          <a href="#academy" className="text-white border-b-2 border-accent pb-1 hover:text-accent transition-all font-bold self-center">
-            Learn Commerce →
-          </a>
-        </div>
-      </div>
-    </section>
-  );
-};
+export default function HomePage() {
+  const heroReveal = useScrollReveal();
+  const productsReveal = useScrollReveal();
+  const galleryReveal = useScrollReveal();
+  const testimonialsReveal = useScrollReveal();
+  const featuresReveal = useScrollReveal();
+  const processReveal = useScrollReveal();
+  const contactReveal = useScrollReveal();
 
-const SectionDivider = () => (
-  <div className="py-16 flex items-center gap-8 px-8 max-w-7xl mx-auto overflow-hidden">
-    <div className="flex-1 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent" />
-    <span className="text-accent font-mono text-[10px] tracking-[0.5em] uppercase whitespace-nowrap opacity-60">
-      Sharp Delivery, Nationwide
-    </span>
-    <div className="flex-1 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent" />
-  </div>
-);
-
-const KitchenGallery = () => {
-  const { ref, isVisible } = useScrollReveal();
-  return (
-    <section id="kitchen-gallery" ref={ref} className="py-28 px-6 bg-primary overflow-hidden">
-      <div className="max-w-7xl mx-auto">
-        <div className="mb-20 flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className={`max-w-2xl transition-all duration-700 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-12'}`}>
-            <p className="text-accent font-bold uppercase tracking-widest text-xs mb-4">Collection One</p>
-            <h2 className="font-heading text-5xl md:text-6xl font-black text-dark leading-none">The Kitchen Gallery</h2>
-            <p className="text-dark/50 mt-6 text-lg">High-quality utensils and modern gadgets designed for culinary excellence.</p>
-          </div>
-          <a href="#contact" className="text-dark font-black border-b-2 border-secondary pb-1 h-fit mb-2 hover:border-accent transition-colors">Request Catalog</a>
-        </div>
-
-        <div className="space-y-32">
-          {products.slice(0, 2).map((p, i) => (
-            <div key={i} className={`flex flex-col ${i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'} items-center gap-12 md:gap-20`}>
-              <div className={`w-full md:w-1/2 relative transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`} style={{ transitionDelay: `${i * 200}ms` }}>
-                <div className="aspect-[4/5] relative rounded-lg overflow-hidden shadow-[30px_30px_0px_rgba(255,215,0,0.1)] group">
-                  <SafeImage src={IMAGES.products[i]} alt={p.name} fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
-                </div>
-              </div>
-              <div className={`w-full md:w-1/2 ${i % 2 === 0 ? 'text-left' : 'md:text-left'}`}>
-                <span className="font-mono text-accent text-sm font-bold tracking-widest uppercase mb-4 block">0{i + 1} — Highlight</span>
-                <h3 className="font-heading text-4xl md:text-5xl font-black text-dark leading-tight">{p.name}</h3>
-                <p className="text-dark/50 mt-5 text-lg leading-relaxed">{p.description}</p>
-                <div className="mt-8">
-                  <p className="text-4xl font-heading font-black text-accent">{p.price}</p>
-                  <a href="#contact" className="mt-6 inline-flex items-center gap-3 bg-dark text-white px-8 py-4 rounded-full font-bold hover:bg-accent transition-colors group">
-                    Order Now <ArrowRight size={18} className="group-hover:translate-x-1 transition-transform" />
-                  </a>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-};
-
-const HomeEssentials = () => {
-  const { ref, isVisible } = useScrollReveal();
-  return (
-    <section id="home-essentials" ref={ref} className="py-28 px-6 bg-gray-50">
-      <div className="max-w-7xl mx-auto">
-        <h2 className={`font-heading text-5xl font-black text-dark mb-14 text-center transition-all duration-700 ${isVisible ? 'opacity-100' : 'opacity-0 translate-y-10'}`}>
-          Daily Essentials
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className={`md:col-span-2 bg-secondary/10 rounded-2xl p-10 border border-secondary/20 hover:border-secondary/50 transition-all duration-500 flex flex-col justify-between group min-h-[350px] ${isVisible ? 'scale-100 opacity-100' : 'scale-95 opacity-0'}`}>
-            <div className="w-16 h-16 rounded-2xl bg-secondary flex items-center justify-center group-hover:rotate-12 transition-transform duration-300">
-              <Home size={32} className="text-dark" />
-            </div>
-            <div>
-              <h3 className="font-heading text-4xl font-black text-dark">Household Essentials</h3>
-              <p className="text-dark/60 mt-4 text-lg max-w-lg">Your daily destination for durable tools and organized living. We stock everything needed to make a house a home.</p>
-              <div className="mt-8 flex gap-3 flex-wrap">
-                {['Durable', 'Elegant', 'Essential'].map(tag => (
-                  <span key={tag} className="px-4 py-1.5 bg-white rounded-full text-xs font-bold uppercase tracking-widest border border-dark/5 shadow-sm">{tag}</span>
-                ))}
-              </div>
-            </div>
-          </div>
-          <div className={`bg-accent/10 rounded-2xl p-10 border border-accent/20 hover:border-accent/50 transition-all duration-500 flex flex-col justify-between group min-h-[350px] delay-200 ${isVisible ? 'scale-100 opacity-100' : 'scale-95 opacity-0'}`}>
-            <div className="w-14 h-14 rounded-xl bg-accent flex items-center justify-center text-white">
-              <Users size={28} />
-            </div>
-            <div>
-              <h3 className="font-heading text-2xl font-black text-dark">Family Hub</h3>
-              <p className="text-dark/60 mt-2">Tools curated for Nigerian homes.</p>
-              <a href="#contact" className="mt-6 inline-block text-dark font-black underline underline-offset-4 decoration-accent">Shop Now</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-const SouvenirSuite = () => {
-  const { ref, isVisible } = useScrollReveal();
-  return (
-    <section id="souvenir-suite" ref={ref} className="py-28 px-6 bg-primary">
-      <div className="max-w-7xl mx-auto">
-        <div className="flex items-end justify-between mb-20">
-          <div className={`transition-all duration-700 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-10'}`}>
-            <h2 className="font-heading text-5xl md:text-6xl font-black text-dark max-w-xl">The Souvenir Suite</h2>
-            <p className="text-dark/40 mt-4 text-xl">Elegant party gifts that leave a lasting impression.</p>
-          </div>
-        </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
-          <div className={`md:col-span-7 group relative rounded-3xl overflow-hidden shadow-2xl transition-all duration-1000 ${isVisible ? 'max-w-full opacity-100' : 'max-w-0 opacity-0'}`}>
-            <div className="relative h-[500px]">
-              <SafeImage src={IMAGES.products[2]} alt="Souvenirs" fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
-              <div className="absolute inset-0 bg-gradient-to-t from-dark via-transparent to-transparent" />
-              <div className="absolute bottom-0 p-10">
-                <h3 className="font-heading text-4xl font-black text-white">Bespoke Gifting</h3>
-                <p className="text-white/70 mt-2 max-w-sm">Curated bundles for weddings, birthdays, and anniversaries.</p>
-                <div className="mt-6 flex items-center gap-6">
-                  <span className="text-secondary font-black text-3xl">₦18,000+</span>
-                  <a href="#contact" className="bg-accent text-white px-6 py-3 rounded-full font-bold">Inquire</a>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="md:col-span-5 grid grid-rows-2 gap-6">
-            {[3, 0].map((idx, i) => (
-              <div key={i} className={`group relative rounded-3xl overflow-hidden shadow-lg transition-all duration-1000 delay-300 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-10'}`}>
-                <div className="relative h-[238px]">
-                  <SafeImage src={IMAGES.products[idx]} alt="Gift Items" fill className="object-cover group-hover:scale-105 transition-transform duration-700" />
-                  <div className="absolute inset-0 bg-dark/20 group-hover:bg-dark/40 transition-colors" />
-                  <div className="absolute inset-0 p-6 flex flex-col justify-end">
-                    <p className="text-white font-heading text-xl font-bold">{products[idx].name}</p>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-const WholesaleHub = () => {
-  const { ref, isVisible } = useScrollReveal();
-  return (
-    <section id="wholesale-hub" ref={ref} className="py-28 bg-dark px-6">
-      <div className="max-w-4xl mx-auto">
-        <h2 className="font-heading text-5xl font-black text-white mb-16 transition-all duration-700">Wholesale Hub</h2>
-        <div className="space-y-4">
-          <div className={`sticky top-24 transition-all duration-700 ${isVisible ? 'opacity-100 skew-y-0' : 'opacity-0 skew-y-2 translate-y-8'}`}>
-            <div className="bg-zinc-900 rounded-3xl p-10 border border-white/10 shadow-2xl flex flex-col md:flex-row items-center gap-8 group">
-              <div className="w-24 h-24 rounded-full bg-secondary flex items-center justify-center shrink-0 shadow-[0_0_30px_rgba(255,215,0,0.3)]">
-                <TrendingUp size={44} className="text-dark" />
-              </div>
-              <div className="flex-1 text-center md:text-left">
-                <h3 className="font-heading text-3xl font-black text-white">Join Our Telegram</h3>
-                <p className="text-white/50 mt-3 text-lg leading-relaxed">Access the Royal Purple network for exclusive wholesale opportunities and bulk pricing.</p>
-                <a href="https://t.me/empresswholesales" className="mt-8 inline-flex items-center gap-3 bg-secondary text-dark px-10 py-4 rounded-full font-black hover:bg-accent hover:text-white transition-all">
-                  Join Network <ExternalLink size={20} />
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-const Academy = () => {
-  const { ref, isVisible } = useScrollReveal();
-  return (
-    <section id="academy" ref={ref} className="py-28 px-6 bg-primary border-y border-dark/5">
-      <div className="max-w-7xl mx-auto grid md:grid-cols-2 gap-16 items-center">
-        <div className={`transition-all duration-1000 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-20'}`}>
-          <p className="text-secondary font-mono text-sm tracking-[0.4em] uppercase mb-4">Empowerment</p>
-          <h2 className="font-heading text-5xl font-black text-dark mb-8">Hempress Academy</h2>
-          <p className="text-dark/60 text-xl leading-relaxed mb-10">
-            Step into the world of commerce with our Free Dropshipping Course. We provide the tools; you provide the vision. Learn how to scale your lifestyle business today.
-          </p>
-          <div className="flex gap-10 border-t border-dark/10 pt-10">
-            {academyStats.map((s, i) => (
-              <div key={i} className={`transition-all duration-1000 ${isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`} style={{ transitionDelay: `${i * 150}ms` }}>
-                <p className="font-heading text-4xl font-black text-dark">{s.number}</p>
-                <p className="text-accent text-sm uppercase tracking-widest mt-1 font-bold">{s.label}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className={`relative aspect-square rounded-full overflow-hidden border-[15px] border-secondary/10 transition-all duration-1000 delay-300 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-20'}`}>
-          <SafeImage src={IMAGES.products[3]} alt="Academy" fill className="object-cover" />
-          <div className="absolute inset-0 flex items-center justify-center bg-dark/20 backdrop-blur-[2px]">
-             <div className="bg-white/90 p-8 rounded-2xl shadow-2xl text-center">
-                <GraduationCap size={48} className="mx-auto text-accent mb-4" />
-                <p className="font-bold text-dark text-lg uppercase tracking-wider">Free Enrollment</p>
-             </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-};
-
-const Contact = () => {
-  const { ref, isVisible } = useScrollReveal();
   const [form, setForm] = useState({ name: '', email: '', phone: '', message: '' });
   const [sent, setSent] = useState(false);
   const [loading, setLoading] = useState(false);
@@ -412,126 +196,327 @@ const Contact = () => {
   };
 
   return (
-    <section id="contact" ref={ref} className="relative overflow-hidden py-32 bg-dark">
-      <div className="absolute inset-0 bg-accent/10" />
-      <div className="absolute inset-0 bg-white [clip-path:polygon(0_0,60%_0,45%_100%,0_100%)] opacity-100" />
-      
-      <div className="relative z-10 max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
-        <div className={`transition-all duration-1000 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-20'}`}>
-          <h2 className="font-heading text-6xl md:text-7xl font-black text-dark leading-none mb-8">Visit Us at Fajol Plaza</h2>
-          <div className="space-y-6 mt-12 text-dark">
-            <div className="flex items-center gap-4 group">
-              <div className="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center text-accent group-hover:bg-accent group-hover:text-white transition-all">
-                <MapPin size={20} />
-              </div>
-              <p className="font-bold text-lg">Fajol Shopping Plaza, Lagos</p>
+    <main className="bg-primary text-white">
+      <Header />
+
+      {/* HERO SECTION (HR-C) - Variant V1 */}
+      <section id="home" ref={heroReveal.ref} className="min-h-screen grid md:grid-cols-[1fr_1fr] items-stretch bg-primary overflow-hidden">
+        <div className={`flex flex-col justify-center px-8 md:px-20 py-32 transition-all duration-1000 ${heroReveal.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'}`}>
+          <p className="text-accent font-mono text-xs tracking-[0.4em] uppercase mb-8 opacity-70">
+            {brand.industry} • Lagos, Nigeria
+          </p>
+          <h1 className="font-heading text-6xl md:text-[5.5rem] font-black text-white leading-[0.95] tracking-tighter">
+            Elevate Your <br /> <span className="text-accent">Home</span> Excellence
+          </h1>
+          <p className="text-white/45 mt-10 text-xl max-w-lg leading-relaxed font-light">
+            The Hempress Legacy: Discover ultra-premium kitchenware and curated household essentials designed for the modern connoisseur.
+          </p>
+          <div className="flex gap-6 mt-14 flex-wrap">
+            <a href="#products" className="bg-accent text-white px-10 py-5 font-black uppercase tracking-widest hover:brightness-110 hover:scale-[1.02] transition-all rounded-sm shadow-2xl">
+              Shop the Collection
+            </a>
+          </div>
+          <div className="mt-20 flex gap-12 border-t border-white/10 pt-10">
+            <div>
+              <p className="font-heading text-4xl font-black text-white">100%</p>
+              <p className="text-white/40 text-xs uppercase tracking-widest mt-2">Authenticity</p>
             </div>
-            <div className="flex items-center gap-4 group">
-              <div className="w-12 h-12 rounded-full bg-secondary/20 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-dark transition-all">
-                <Instagram size={20} />
-              </div>
-              <p className="font-bold text-lg">@hempress_placee</p>
+            <div>
+              <p className="font-heading text-4xl font-black text-white">48h</p>
+              <p className="text-white/40 text-xs uppercase tracking-widest mt-2">Lagos Delivery</p>
             </div>
           </div>
         </div>
-
-        <div className={`w-full max-w-md ml-auto transition-all duration-1000 delay-300 ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-20'}`}>
-          {sent ? (
-            <div className="flex flex-col items-center justify-center p-12 text-center animate-scaleIn bg-white rounded-3xl shadow-2xl">
-              <div className="w-20 h-20 rounded-full bg-accent/20 flex items-center justify-center mb-6 border border-accent/40">
-                <CheckCheck size={32} className="text-accent" />
-              </div>
-              <h3 className="font-heading text-3xl font-black text-dark mb-3">Order Received</h3>
-              <p className="text-dark/60">Thank you. Our concierge will review your inquiry and reach out via Instagram/Phone.</p>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-4 bg-white p-8 sm:p-10 rounded-3xl shadow-2xl">
-              <h3 className="font-heading text-2xl font-bold text-dark mb-8">Direct Inquiry</h3>
-              <div className="space-y-4">
-                {['name', 'email', 'phone'].map(field => (
-                  <input
-                    key={field}
-                    type={field === 'email' ? 'email' : 'text'}
-                    placeholder={field.charAt(0).toUpperCase() + field.slice(1)}
-                    value={(form as any)[field]}
-                    onChange={e => setForm(prev => ({ ...prev, [field]: e.target.value }))}
-                    required={field !== 'email'}
-                    className="w-full bg-gray-50 border border-gray-100 rounded-xl px-5 py-4 text-dark placeholder-gray-400 text-sm outline-none transition-all focus:bg-white focus:border-accent focus:ring-1 focus:ring-accent"
-                  />
-                ))}
-                <textarea rows={4} placeholder="What essentials are you looking for?"
-                  value={form.message}
-                  onChange={e => setForm(prev => ({ ...prev, message: e.target.value }))}
-                  required
-                  className="w-full bg-gray-50 border border-gray-100 rounded-xl px-5 py-4 text-dark placeholder-gray-400 text-sm outline-none resize-none transition-all focus:bg-white focus:border-accent focus:ring-1 focus:ring-accent"
-                />
-              </div>
-              <button type="submit" disabled={loading}
-                className="w-full mt-8 bg-dark text-white py-4 rounded-xl font-black text-base hover:bg-accent transition-all duration-300 disabled:opacity-60 flex justify-center items-center gap-3">
-                {loading ? <Loader2 className="animate-spin" size={20} /> : <>Send Message <ArrowRight size={18} /></>}
-              </button>
-            </form>
-          )}
+        <div className={`relative min-h-[50vh] md:min-h-full transition-all duration-1000 delay-300 ${heroReveal.isVisible ? 'opacity-100' : 'opacity-0'}`}>
+          <SafeImage src={IMAGES.hero} alt={brand.name} fill className="object-cover" priority />
+          <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/10 to-transparent" />
+          <div className="absolute inset-0 bg-black/20" />
         </div>
-      </div>
-    </section>
-  );
-};
+      </section>
 
-const Footer = () => (
-  <footer className="bg-primary pt-20 pb-10 px-6 border-t border-dark/5">
-    <div className="max-w-7xl mx-auto">
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-20">
-        <div className="md:col-span-2">
-          <p className="font-heading text-3xl font-black text-dark mb-6">HEMPRESS <span className="text-accent">PLACE</span></p>
-          <p className="text-dark/50 text-lg max-w-sm leading-relaxed mb-8">
-            Lagos premier destination for high-end kitchen utensils, luxury home tools, and bespoke souvenir collections for every celebration.
-          </p>
-          <div className="flex gap-4">
-            <a href="https://instagram.com/hempress_placee" className="w-12 h-12 rounded-full border border-dark/10 flex items-center justify-center text-dark hover:bg-accent hover:text-white transition-all">
-              <Instagram size={20} />
+      {/* D-RULE DIVIDER */}
+      <div className="py-16 flex items-center gap-8 px-8 max-w-6xl mx-auto">
+        <div className="flex-1 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent" />
+        <span className="text-accent font-mono text-xs tracking-[0.4em] uppercase whitespace-nowrap opacity-70">
+          Crafting Legacies
+        </span>
+        <div className="flex-1 h-px bg-gradient-to-r from-transparent via-accent/40 to-transparent" />
+      </div>
+
+      {/* GALLERY SECTION (MASONRY) - Variant V6 */}
+      <section ref={galleryReveal.ref} className="py-28 px-6 bg-white overflow-hidden">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
+            <h2 className="font-heading text-6xl font-black text-primary leading-none">The Curated <br /> Collection</h2>
+            <p className="text-primary/60 max-w-xs text-right font-medium">A visual journey through our kitchen & household essentials, curated for the elite home.</p>
+          </div>
+          <div className={`columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6 transition-all duration-1000 ease-out overflow-hidden ${galleryReveal.isVisible ? 'max-h-[2000px] opacity-100' : 'max-h-0 opacity-0'}`}>
+            {IMAGES.products.map((src, i) => (
+              <div key={i} className="break-inside-avoid group relative rounded-2xl overflow-hidden shadow-xl">
+                <SafeImage src={src} alt={`Gallery ${i + 1}`} width={600} height={800}
+                  className="w-full h-auto object-cover group-hover:scale-110 transition-transform duration-1000" />
+                <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/40 transition-all duration-500 flex items-center justify-center">
+                  <span className="text-white opacity-0 group-hover:opacity-100 font-black tracking-widest text-sm translate-y-4 group-hover:translate-y-0 transition-all uppercase">View Detail</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* PRODUCTS SECTION (GRID-3) - Variant V2 */}
+      <section id="products" ref={productsReveal.ref} className="py-28 px-6 bg-primary">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-24">
+            <h2 className="font-heading text-5xl md:text-7xl font-black text-white mb-6">Featured Essentials</h2>
+            <div className="w-24 h-1 bg-accent mx-auto" />
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            {products.map((p, i) => (
+              <div key={i} 
+                style={{ transitionDelay: `${i * 150}ms` }}
+                className={`group flex flex-col transition-all duration-700 ease-out ${productsReveal.isVisible ? 'scale-100 opacity-100' : 'scale-90 opacity-0'}`}>
+                <div className="relative aspect-[4/5] rounded-sm overflow-hidden mb-8 shadow-2xl bg-white/5">
+                  <SafeImage src={IMAGES.products[i] ?? IMAGES.hero} alt={p.name} fill
+                    className="object-cover group-hover:scale-110 transition-transform duration-700 opacity-80 group-hover:opacity-100" />
+                  <div className="absolute bottom-6 left-6 right-6">
+                    <span className="bg-accent text-white px-4 py-2 font-black text-lg inline-block shadow-lg">{p.price}</span>
+                  </div>
+                </div>
+                <h3 className="font-heading text-2xl font-bold text-white mb-3 group-hover:text-accent transition-colors">{p.name}</h3>
+                <p className="text-white/40 text-sm leading-relaxed mb-6 flex-grow">{p.description}</p>
+                <a href="#contact" className="border border-white/20 hover:border-accent hover:bg-accent text-white px-6 py-3 text-center text-xs font-black tracking-[0.2em] uppercase transition-all">
+                  Inquire Now
+                </a>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* TESTIMONIALS SECTION (SPOTLIGHT) - Variant V7 */}
+      <section ref={testimonialsReveal.ref} className="py-28 px-6 bg-accent/5 border-y border-white/5">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="font-heading text-5xl font-black text-white mb-16">Kind Words from Clients</h2>
+          <div className="space-y-12">
+            {testimonials.map((t, i) => (
+              <div key={i} 
+                style={{ transitionDelay: `${i * 120}ms` }}
+                className={`relative py-12 px-10 rounded-3xl border border-white/5 bg-gradient-to-b from-white/5 to-transparent transition-all duration-700 ${testimonialsReveal.isVisible ? 'opacity-100 translate-y-0 blur-0' : 'opacity-0 translate-y-6 blur-sm'}`}>
+                <div className="absolute -top-5 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-accent/20 border border-accent/30 flex items-center justify-center">
+                  <span className="text-accent text-2xl font-black leading-none">&ldquo;</span>
+                </div>
+                <p className="text-white/70 text-2xl leading-relaxed italic font-light">&ldquo;{t.text}&rdquo;</p>
+                <div className="mt-10 flex items-center justify-center gap-5">
+                  <div className="w-14 h-14 rounded-full bg-accent flex items-center justify-center text-white font-black text-xl">
+                    {t.name.charAt(0)}
+                  </div>
+                  <div className="text-left">
+                    <p className="font-bold text-white text-lg">{t.name}</p>
+                    <p className="text-accent text-xs font-mono tracking-widest uppercase">{t.role}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* FEATURES SECTION (BENTO GRID) - Variant V4 */}
+      <section id="wholesale" ref={featuresReveal.ref} className="py-28 px-6 bg-white">
+        <div className="max-w-6xl mx-auto">
+          <div className="mb-20">
+            <h2 className="font-heading text-5xl font-black text-primary mb-4">Wholesale Hub</h2>
+            <p className="text-primary/40 text-xl max-w-xl">Join our network for exclusive bulk pricing and priority shipping across Nigeria. Sharp delivery, nationwide.</p>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className={`md:col-span-2 bg-primary rounded-3xl p-10 flex flex-col justify-between group min-h-[400px] shadow-2xl transition-all duration-700 ${featuresReveal.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+              <div className="w-16 h-16 rounded-2xl bg-accent/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                <Truck className="text-accent" size={32} />
+              </div>
+              <div>
+                <h3 className="font-heading text-4xl font-black text-white mb-4">Lagos Logistical Mastery</h3>
+                <p className="text-white/50 text-lg leading-relaxed max-w-md">Reliable supply chains for retail partners across Nigeria from our Lagos hub. We ensure your shelves stay stocked with excellence.</p>
+                <a href="https://t.me/empresswholesales" className="inline-flex items-center gap-3 text-accent mt-8 font-bold hover:gap-5 transition-all">
+                  Join Wholesale Telegram <ArrowRight size={20} />
+                </a>
+              </div>
+            </div>
+            {features.map((f, i) => i !== 1 && (
+              <div key={i} 
+                style={{ transitionDelay: `${i * 150}ms` }}
+                className={`bg-accent/10 rounded-3xl p-10 border border-accent/10 flex flex-col justify-between min-h-[400px] transition-all duration-700 ${featuresReveal.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'}`}>
+                <div className="w-12 h-12 rounded-xl bg-accent/20 flex items-center justify-center">
+                   {f.title.includes('Bespoke') ? <Star className="text-accent" size={24} /> : <ShieldCheck className="text-accent" size={24} />}
+                </div>
+                <div>
+                  <h3 className="font-heading text-2xl font-black text-primary mb-4">{f.title}</h3>
+                  <p className="text-primary/60 leading-relaxed">{f.description}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* PROCESS SECTION (ACADEMY) - Variant V9 */}
+      <section ref={processReveal.ref} className="py-28 px-6 bg-primary relative overflow-hidden">
+        <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_20%_30%,#064E3B10_0%,transparent_50%)]" />
+        <div className="max-w-5xl mx-auto relative z-10">
+          <div className="text-center mb-20">
+            <h2 className="font-heading text-5xl font-black text-white mb-6">Hempress Academy</h2>
+            <p className="text-white/40 text-lg">Master the art of modern household management.</p>
+          </div>
+          <div className="relative">
+            <div className="absolute left-6 top-0 bottom-0 w-px bg-gradient-to-b from-accent via-accent/20 to-transparent hidden md:block" />
+            <div className="space-y-16">
+              {processSteps.map((step, i) => (
+                <div key={i} 
+                  style={{ transitionDelay: `${i * 200}ms` }}
+                  className={`flex gap-10 items-start group transition-all duration-1000 ${processReveal.isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}>
+                  <div className="w-12 h-12 rounded-full bg-accent/20 border border-accent/40 flex items-center justify-center shrink-0 relative z-10 group-hover:bg-accent group-hover:scale-110 transition-all duration-300">
+                    <span className="font-mono font-black text-accent group-hover:text-white transition-colors text-sm">{step.number}</span>
+                  </div>
+                  <div className="pt-2">
+                    <h3 className="font-heading text-3xl font-black text-white mb-4 flex items-center gap-4">
+                      {step.title}
+                      {i === 0 && <PlayCircle size={20} className="text-accent animate-pulse" />}
+                    </h3>
+                    <p className="text-white/45 text-lg leading-relaxed max-w-2xl">{step.description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div className="mt-20 text-center">
+            <a href="https://youtu.be/kARQSyxRGwc" className="inline-block bg-white text-primary px-12 py-5 rounded-full font-black uppercase tracking-widest hover:bg-accent hover:text-white transition-all shadow-xl">
+              Enter the Academy
             </a>
           </div>
         </div>
-        <div>
-          <p className="font-bold text-dark uppercase tracking-widest text-sm mb-6">Quick Links</p>
-          <ul className="space-y-4 text-dark/60 font-medium">
-            <li><a href="#kitchen-gallery" className="hover:text-accent transition-colors">Kitchen Gallery</a></li>
-            <li><a href="#home-essentials" className="hover:text-accent transition-colors">Home Essentials</a></li>
-            <li><a href="#souvenir-suite" className="hover:text-accent transition-colors">Souvenir Suite</a></li>
-            <li><a href="#academy" className="hover:text-accent transition-colors">Academy</a></li>
-          </ul>
-        </div>
-        <div>
-          <p className="font-bold text-dark uppercase tracking-widest text-sm mb-6">Contact Us</p>
-          <ul className="space-y-4 text-dark/60 font-medium">
-            <li className="flex items-center gap-2"><MapPin size={16} className="text-accent" /> Fajol Plaza, Lagos</li>
-            <li className="flex items-center gap-2"><Phone size={16} className="text-accent" /> +234-XXX-XXX-XXXX</li>
-            <li><a href="https://t.me/empresswholesales" className="bg-secondary/10 text-dark px-4 py-2 rounded-lg text-sm block text-center font-bold">Join Telegram</a></li>
-          </ul>
-        </div>
-      </div>
-      <div className="pt-10 border-t border-dark/5 flex flex-col md:flex-row justify-between items-center gap-6">
-        <p className="text-dark/40 text-sm">© {new Date().getFullYear()} Hempress Place. All rights reserved.</p>
-        <p className="text-dark/40 text-xs font-mono uppercase tracking-[0.2em]">Quality is our signature.</p>
-      </div>
-    </div>
-  </footer>
-);
+      </section>
 
-export default function Page() {
-  return (
-    <main className="min-h-screen">
-      <Header />
-      <Hero />
-      <SectionDivider />
-      <KitchenGallery />
-      <HomeEssentials />
-      <SouvenirSuite />
-      <WholesaleHub />
-      <Academy />
-      <Contact />
-      <Footer />
+      {/* CONTACT SECTION (C2) - Variant V5 */}
+      <section id="contact" ref={contactReveal.ref} className="relative overflow-hidden py-32 bg-primary">
+        <div className={`absolute inset-0 bg-accent transition-transform duration-1000 ${contactReveal.isVisible ? 'scale-100' : 'scale-110'}`} />
+        <div className="absolute inset-0 bg-primary [clip-path:polygon(0_0,65%_0,45%_100%,0_100%)] hidden md:block" />
+        
+        <div className="relative z-10 max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-20 items-center">
+          <div className={`transition-all duration-700 ${contactReveal.isVisible ? 'opacity-100 skew-y-0 translate-y-0' : 'opacity-0 skew-y-2 translate-y-8'}`}>
+            <h2 className="font-heading text-6xl md:text-8xl font-black text-white leading-[0.85] mb-8">
+              Visit Our <br /> Flagship <br /> Store
+            </h2>
+            <div className="space-y-6 mt-12 border-l-4 border-white/20 pl-8">
+              <div className="flex items-center gap-4 text-white/80">
+                <MapPin className="text-white shrink-0" />
+                <span className="text-lg font-medium">Fajol Plaza, Lagos, Nigeria</span>
+              </div>
+              <div className="flex items-center gap-4 text-white/80">
+                <Instagram className="text-white shrink-0" />
+                <span className="text-lg font-medium">@hempress_placee</span>
+              </div>
+              <div className="mt-10 bg-white/10 backdrop-blur-md p-6 rounded-2xl inline-block">
+                <p className="text-white font-bold text-sm uppercase tracking-widest">Opening Hours</p>
+                <p className="text-white/60 text-sm mt-2">Mon - Sat: 9:00 AM — 6:00 PM</p>
+              </div>
+            </div>
+          </div>
+
+          <div className="w-full max-w-md ml-auto">
+            {sent ? (
+              <div className="flex flex-col items-center justify-center p-12 text-center animate-scaleIn bg-primary rounded-3xl border border-white/10 shadow-2xl relative overflow-hidden">
+                <div className="absolute inset-0 bg-gradient-to-br from-accent/10 to-transparent opacity-50" />
+                <div className="w-20 h-20 rounded-full bg-accent/20 flex items-center justify-center mb-6 border border-accent/40 relative z-10">
+                  <CheckCheck size={32} className="text-accent" />
+                </div>
+                <h3 className="font-heading text-3xl font-black text-white mb-3 relative z-10">Inquiry Received</h3>
+                <p className="text-white/60 max-w-sm text-lg relative z-10">The Hempress team will reach out to you shortly to finalize your request.</p>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="space-y-4 bg-primary p-10 rounded-3xl border border-white/10 shadow-2xl relative overflow-hidden">
+                <div className="relative z-10">
+                  <h3 className="font-heading text-2xl font-bold text-white mb-8 uppercase tracking-widest">Send an Inquiry</h3>
+                  <div className="space-y-4">
+                    {(['name', 'email', 'phone'] as const).map(field => (
+                      <input
+                        key={field}
+                        type={field === 'email' ? 'email' : 'text'}
+                        placeholder={field.charAt(0).toUpperCase() + field.slice(1)}
+                        value={form[field]}
+                        onChange={e => setForm(prev => ({ ...prev, [field]: e.target.value }))}
+                        required={field !== 'phone'}
+                        className="w-full bg-white/5 border border-white/10 rounded-sm px-6 py-4 text-white placeholder-white/30 text-sm outline-none transition-all focus:border-accent"
+                      />
+                    ))}
+                    <textarea 
+                      rows={4} 
+                      placeholder="Your message"
+                      value={form.message}
+                      onChange={e => setForm(prev => ({ ...prev, message: e.target.value }))}
+                      required
+                      className="w-full bg-white/5 border border-white/10 rounded-sm px-6 py-4 text-white placeholder-white/30 text-sm outline-none resize-none transition-all focus:border-accent"
+                    />
+                  </div>
+                  <button type="submit" disabled={loading}
+                    className="w-full mt-8 bg-accent text-white py-5 font-black text-sm tracking-[0.2em] uppercase hover:brightness-110 transition-all disabled:opacity-60 flex justify-center items-center gap-3">
+                    {loading ? <Loader2 className="animate-spin" /> : "Dispatch Message"}
+                  </button>
+                </div>
+              </form>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="bg-primary pt-24 pb-12 px-6 border-t border-white/5">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-16 mb-20">
+          <div className="md:col-span-2">
+            <div className="flex items-center gap-3 mb-8">
+              <div className="w-10 h-10 bg-accent flex items-center justify-center rounded-lg">
+                <span className="text-white font-black text-xl">H</span>
+              </div>
+              <span className="font-heading text-3xl font-black text-white uppercase tracking-tighter">Hempress Place</span>
+            </div>
+            <p className="text-white/40 max-w-sm leading-relaxed text-lg italic">
+              &ldquo;Curating the foundation of a sophisticated home for the elite connoisseur.&rdquo;
+            </p>
+          </div>
+          <div>
+            <h4 className="font-bold text-white uppercase tracking-widest text-sm mb-8">Navigation</h4>
+            <ul className="space-y-4">
+              {navLinks.map(link => (
+                <li key={link.name}>
+                  <a href={link.href} className="text-white/40 hover:text-accent transition-colors text-sm uppercase font-medium">{link.name}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h4 className="font-bold text-white uppercase tracking-widest text-sm mb-8">Social Connect</h4>
+            <div className="flex gap-4">
+              <a href="https://instagram.com/hempress_placee" className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white/40 hover:text-white hover:border-accent hover:bg-accent transition-all">
+                <Instagram size={20} />
+              </a>
+              <a href="mailto:contact@hempressplace.com" className="w-12 h-12 rounded-full border border-white/10 flex items-center justify-center text-white/40 hover:text-white hover:border-accent hover:bg-accent transition-all">
+                <Mail size={20} />
+              </a>
+            </div>
+            <p className="mt-8 text-white/30 text-xs font-mono uppercase tracking-widest">
+              Lagos Flagship Store
+            </p>
+          </div>
+        </div>
+        <div className="max-w-7xl mx-auto pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center gap-6">
+          <p className="text-white/20 text-xs tracking-widest uppercase">
+            © {new Date().getFullYear()} Hempress Place. All Rights Reserved.
+          </p>
+          <div className="flex gap-8">
+             <span className="text-white/20 text-[10px] tracking-[0.4em] uppercase">Premium Retail</span>
+             <span className="text-white/20 text-[10px] tracking-[0.4em] uppercase">Wholesale Logistics</span>
+          </div>
+        </div>
+      </footer>
     </main>
   );
 }

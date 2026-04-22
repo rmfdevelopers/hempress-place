@@ -3,10 +3,9 @@
 @tailwind utilities;
 
 :root {
-  --primary: #FFFFFF;
-  --secondary: #FFD700;
-  --accent: #00CED1;
-  --dark: #0a0a0a;
+  --primary: #101827;
+  --secondary: #FFFFFF;
+  --accent: #064E3B;
 }
 
 html { scroll-behavior: smooth; }
@@ -14,7 +13,7 @@ body {
   overflow-x: hidden; 
   font-family: var(--font-body); 
   background: var(--primary); 
-  color: var(--dark); 
+  color: white; 
 }
 h1, h2, h3, h4 { font-family: var(--font-heading); }
 
