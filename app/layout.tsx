@@ -1,21 +1,25 @@
-import { Inknut_Antiqua } from 'next/font/google';
+import { Inknut_Antiqua, Inter } from 'next/font/google';
 import './globals.css';
 
-const inknut = Inknut_Antiqua({ 
+const heading = Inknut_Antiqua({ 
   subsets: ['latin'], 
-  weight: ['300', '400', '500', '700', '800', '900'],
+  weight: ['300', '400', '700', '900'],
   variable: '--font-heading' 
+});
+const body = Inter({ 
+  subsets: ['latin'], 
+  variable: '--font-body' 
 });
 
 export const metadata = {
-  title: 'Hempress Place | The Home of Quality Essentials',
-  description: 'Lagos premier destination for vibrant luxury in household essentials, wholesale, and dropshipping academy.',
+  title: 'Hempress Place | Quality Kitchen & Home Essentials',
+  description: 'Lagos premier destination for high-end kitchen utensils and bespoke souvenir collections.',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={`${inknut.variable} ${inknut.variable} font-sans`}>
+      <body className={`${heading.variable} ${body.variable} font-sans antialiased`}>
         {children}
       </body>
     </html>

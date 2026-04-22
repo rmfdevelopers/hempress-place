@@ -1,17 +1,17 @@
 import type { Config } from "tailwindcss";
 const config: Config = {
   content: ["./app/**/*.{js,ts,jsx,tsx,mdx}"],
-  theme: { 
+  theme: {
     extend: {
-      colors: { 
-        primary: "#FFFFFF", 
-        secondary: "#4B0082", 
-        accent: "#FFD700",
-        lagoon: "#00CED1"
+      colors: {
+        primary: "#FFFFFF",
+        secondary: "#FFD700",
+        accent: "#00CED1",
+        dark: "#0a0a0a"
       },
-      fontFamily: { 
-        heading: ["var(--font-heading)"], 
-        sans: ["var(--font-body)"] 
+      fontFamily: {
+        heading: ["var(--font-heading)"],
+        sans: ["var(--font-body)"]
       }
     }
   },
